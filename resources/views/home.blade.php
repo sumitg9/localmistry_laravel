@@ -3,37 +3,218 @@
 @section('title', 'LocalMistry | Hire Experts & Get Your Job Done')
 @section('description', 'Find skilled, vetted professionals for every home service — electricians, plumbers, cleaners, salon professionals and more. Fast booking, transparent pricing.')
 
+@section('head')
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <style>
+    /* ── Hero Slider ── */
+    .hero-swiper { width:100%; height:92vh; min-height:520px; }
+    .hero-swiper .swiper-slide {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-slide-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.08);
+      transition: transform 7s ease;
+    }
+    .swiper-slide-active .hero-slide-bg { transform: scale(1); }
+    .hero-slide-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(10,31,92,.78) 0%, rgba(10,31,92,.38) 60%, rgba(0,0,0,.18) 100%);
+    }
+    /* Caption animations */
+    .hero-caption { position:relative; z-index:10; }
+    .hero-caption .caption-tag,
+    .hero-caption .caption-title,
+    .hero-caption .caption-sub,
+    .hero-caption .caption-btns {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .hero-caption .caption-title  { transition-delay: .15s; }
+    .hero-caption .caption-sub    { transition-delay: .30s; }
+    .hero-caption .caption-btns   { transition-delay: .45s; }
+    .swiper-slide-active .hero-caption .caption-tag,
+    .swiper-slide-active .hero-caption .caption-title,
+    .swiper-slide-active .hero-caption .caption-sub,
+    .swiper-slide-active .hero-caption .caption-btns {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Custom nav arrows */
+    .hero-btn-prev, .hero-btn-next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 20;
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.15);
+      border: 2px solid rgba(255,255,255,.35);
+      backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: background .25s, border-color .25s;
+    }
+    .hero-btn-prev:hover, .hero-btn-next:hover {
+      background: rgba(245,166,35,.85);
+      border-color: #f5a623;
+    }
+    .hero-btn-prev { left: 20px; }
+    .hero-btn-next { right: 20px; }
+    /* Pagination bullets */
+    .hero-pagination { bottom: 24px !important; }
+    .hero-pagination .swiper-pagination-bullet {
+      width: 10px; height: 10px;
+      background: rgba(255,255,255,.55);
+      opacity: 1;
+      transition: background .3s, width .3s;
+    }
+    .hero-pagination .swiper-pagination-bullet-active {
+      background: #f5a623;
+      width: 30px;
+      border-radius: 5px;
+    }
+    /* Wave bottom */
+    .hero-swiper-wrap { position: relative; }
+    .hero-swiper-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: -1px; left: 0;
+      width: 100%; height: 60px;
+      background: url("data:image/svg+xml,%3Csvg viewBox='0 0 1440 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z' fill='%23ffffff'/%3E%3C/svg%3E") no-repeat bottom;
+      background-size: cover;
+      pointer-events: none;
+      z-index: 15;
+    }
+  </style>
+@endsection
+
 @section('content')
 
-  <!-- ═══ 1. HERO ═══ -->
-  <section id="home" class="relative isolate overflow-hidden bg-navy wave-bottom min-h-[88vh] flex items-center"
-           aria-labelledby="hero-heading">
-    <img src="{{ asset('images/hero.jpeg') }}" alt="" role="presentation"
-         class="absolute inset-0 h-full w-full object-cover opacity-50" width="1920" height="900" fetchpriority="high" />
-    <div class="absolute inset-0 bg-gradient-to-r from-navy/05 via-navy/05 to-navy/05" aria-hidden="true"></div>
+  <!-- ═══ 1. HERO SLIDER ═══ -->
+  <section id="home" aria-labelledby="hero-heading" class="hero-swiper-wrap">
+    <div class="swiper hero-swiper">
+      <div class="swiper-wrapper">
 
-    <div class="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-24 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-32">
-      <div>
-        <h1 id="hero-heading" class="text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">
-          Hire <span class="text-gold">Experts</span> &amp;<br />Get Your Job Done
-        </h1>
-        <p class="mt-5 max-w-lg text-base leading-relaxed text-white/90 sm:text-lg">
-          Find skilled, vetted professionals for every home service — from electrical repairs to beauty care, carpentry and beyond. Simple booking, guaranteed quality.
-        </p>
-        <div class="mt-8 flex flex-wrap gap-4">
-          <a href="{{ route('services') }}"
-             class="inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:bg-gold-dark hover:-translate-y-0.5">
-            Explore Services
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-          <a href="{{ route('contact') }}"
-             class="inline-flex items-center gap-2 rounded-full border border-white/30 px-7 py-3.5 text-sm font-bold text-white transition hover:bg-white/10 hover:-translate-y-0.5">
-            Get a Quote
-          </a>
+        {{-- Slide 1 --}}
+        <div class="swiper-slide">
+          <div class="hero-slide-bg" style="background-image:url('{{ asset('images/carousel-1.jpg') }}')"></div>
+          <div class="hero-slide-overlay"></div>
+          <div class="hero-caption flex h-full items-center">
+            <div class="mx-auto w-full max-w-7xl px-6 py-28 sm:px-10 lg:px-16">
+              <p class="caption-tag inline-block rounded-full bg-gold/90 px-4 py-1 text-xs font-bold uppercase tracking-widest text-white shadow">Trusted Professionals</p>
+              <h1 id="hero-heading" class="caption-title mt-4 text-4xl font-extrabold leading-tight text-white drop-shadow-lg sm:text-5xl lg:text-6xl">
+                Hire <span class="text-gold">Experts</span> &amp;<br />Get Your Job Done
+              </h1>
+              <p class="caption-sub mt-5 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
+                Find skilled, vetted professionals for every home service — from electrical repairs to beauty care, carpentry and beyond.
+              </p>
+              <div class="caption-btns mt-8 flex flex-wrap gap-4">
+                <a href="{{ route('services') }}"
+                   class="inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:bg-gold-dark hover:-translate-y-0.5">
+                  Explore Services
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+                <a href="{{ route('contact') }}"
+                   class="inline-flex items-center gap-2 rounded-full border border-white/40 px-7 py-3.5 text-sm font-bold text-white backdrop-blur transition hover:bg-white/15 hover:-translate-y-0.5">
+                  Get a Quote
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
+
+        {{-- Slide 2 --}}
+        <div class="swiper-slide">
+          <div class="hero-slide-bg" style="background-image:url('{{ asset('images/carousel-2.jpg') }}')"></div>
+          <div class="hero-slide-overlay"></div>
+          <div class="hero-caption flex h-full items-center">
+            <div class="mx-auto w-full max-w-7xl px-6 py-28 sm:px-10 lg:px-16">
+              <p class="caption-tag inline-block rounded-full bg-gold/90 px-4 py-1 text-xs font-bold uppercase tracking-widest text-white shadow">Quality Guaranteed</p>
+              <h2 class="caption-title mt-4 text-4xl font-extrabold leading-tight text-white drop-shadow-lg sm:text-5xl lg:text-6xl">
+                Home Services<br />Done <span class="text-gold">Right</span>
+              </h2>
+              <p class="caption-sub mt-5 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
+                Verified experts, transparent pricing, and hassle-free booking. Your satisfaction is our guarantee.
+              </p>
+              <div class="caption-btns mt-8 flex flex-wrap gap-4">
+                <a href="{{ route('services') }}"
+                   class="inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:bg-gold-dark hover:-translate-y-0.5">
+                  View All Services
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+                <a href="{{ route('about') }}"
+                   class="inline-flex items-center gap-2 rounded-full border border-white/40 px-7 py-3.5 text-sm font-bold text-white backdrop-blur transition hover:bg-white/15 hover:-translate-y-0.5">
+                  About Us
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {{-- Slide 3 --}}
+        <div class="swiper-slide">
+          <div class="hero-slide-bg" style="background-image:url('{{ asset('images/carousel-3.jpg') }}')"></div>
+          <div class="hero-slide-overlay"></div>
+          <div class="hero-caption flex h-full items-center">
+            <div class="mx-auto w-full max-w-7xl px-6 py-28 sm:px-10 lg:px-16">
+              <p class="caption-tag inline-block rounded-full bg-gold/90 px-4 py-1 text-xs font-bold uppercase tracking-widest text-white shadow">Book in Minutes</p>
+              <h2 class="caption-title mt-4 text-4xl font-extrabold leading-tight text-white drop-shadow-lg sm:text-5xl lg:text-6xl">
+                Your Local <span class="text-gold">Mistry</span><br />Is Just a Click Away
+              </h2>
+              <p class="caption-sub mt-5 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
+                Electricians, plumbers, painters, carpenters — connect with trusted local professionals instantly.
+              </p>
+              <div class="caption-btns mt-8 flex flex-wrap gap-4">
+                <a href="{{ route('contact') }}"
+                   class="inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:bg-gold-dark hover:-translate-y-0.5">
+                  Book Now
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+                <a href="{{ route('products') }}"
+                   class="inline-flex items-center gap-2 rounded-full border border-white/40 px-7 py-3.5 text-sm font-bold text-white backdrop-blur transition hover:bg-white/15 hover:-translate-y-0.5">
+                  Our Products
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /swiper-wrapper -->
+
+      <!-- Navigation -->
+      <button class="hero-btn-prev" aria-label="Previous slide">
+        <svg class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+      </button>
+      <button class="hero-btn-next" aria-label="Next slide">
+        <svg class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </button>
+
+      <!-- Pagination -->
+      <div class="swiper-pagination hero-pagination"></div>
     </div>
   </section>
+
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    new Swiper('.hero-swiper', {
+      loop: true,
+      speed: 900,
+      autoplay: { delay: 5500, disableOnInteraction: false, pauseOnMouseEnter: true },
+      navigation: { prevEl: '.hero-btn-prev', nextEl: '.hero-btn-next' },
+      pagination: { el: '.hero-pagination', clickable: true },
+      effect: 'fade',
+      fadeEffect: { crossFade: true },
+    });
+  </script>
 
   <!-- ═══ 2. POPULAR CATEGORIES ═══ -->
   <section id="services" aria-labelledby="cat-heading" class="py-20 bg-white dark:bg-slate-900">
